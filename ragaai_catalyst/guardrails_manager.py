@@ -258,8 +258,14 @@ class GuardrailsManager:
             "deploymentFailCondition": guardrails_config.get("deploymentFailCondition","ONE_FAIL"),
             "failAction": {
                 "action": "ALTERNATE_RESPONSE",
-                "args": f'{{\"alternateResponse\": \"{guardrails_config.get("alternateResponse","This is the Alternate Response")}\"}}'
-                },
+                "args": json.dumps(
+                    {
+                        "alternateResponse": guardrails_config.get(
+                            "alternateResponse", "This is the Alternate Response"
+                        )
+                    }
+                ),
+            },
             "guardrails" : []
             }
         return data
