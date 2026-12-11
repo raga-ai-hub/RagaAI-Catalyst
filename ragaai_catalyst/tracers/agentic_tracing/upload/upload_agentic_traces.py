@@ -7,6 +7,8 @@ from datetime import datetime
 from urllib.parse import urlparse, urlunparse
 import re
 
+from ragaai_catalyst.tracers.utils.utils import is_azure_blob_url
+
 logger = logging.getLogger(__name__)
 
 
@@ -82,7 +84,7 @@ class UploadAgenticTraces:
                 "Content-Type": "application/json",
             }
 
-        if "blob.core.windows.net" in presignedUrl:  # Azure
+        if is_azure_blob_url(presignedUrl):  # Azure
             headers["x-ms-blob-type"] = "BlockBlob"
         print(f"Uploading agentic traces...")
         try:

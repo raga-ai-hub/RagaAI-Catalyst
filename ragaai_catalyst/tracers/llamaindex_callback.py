@@ -10,6 +10,7 @@ import requests
 import tempfile
 
 from ..ragaai_catalyst import RagaAICatalyst
+from .utils.utils import is_azure_blob_url
 
 class CustomEncoder(json.JSONEncoder):
     def default(self, obj):
@@ -303,7 +304,7 @@ class LlamaIndexTracer:
                 "Content-Type": "application/json",
             }
 
-        if "blob.core.windows.net" in presignedUrl:  # Azure
+        if is_azure_blob_url(presignedUrl):  # Azure
             headers["x-ms-blob-type"] = "BlockBlob"
         print(f"Uploading traces...")
         with open(filename) as f:
