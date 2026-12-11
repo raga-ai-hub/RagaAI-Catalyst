@@ -9,6 +9,8 @@ logger = logging.getLogger(__name__)
 from urllib.parse import urlparse, urlunparse
 import re
 
+from ragaai_catalyst.tracers.utils.utils import is_azure_blob_url
+
 def upload_code(hash_id, zip_path, project_name, dataset_name, base_url=None, timeout=120):
     code_hashes_list = _fetch_dataset_code_hashes(project_name, dataset_name, base_url, timeout=timeout)
 
@@ -108,7 +110,7 @@ def _put_zip_presigned_url(project_name, presignedUrl, filename, timeout=120):
             "Content-Type": "application/zip",
         }
 
-    if "blob.core.windows.net" in presignedUrl:  # Azure
+    if is_azure_blob_url(presignedUrl):  # Azure
         headers["x-ms-blob-type"] = "BlockBlob"
     print(f"Uploading code...")
     with open(filename, 'rb') as f:

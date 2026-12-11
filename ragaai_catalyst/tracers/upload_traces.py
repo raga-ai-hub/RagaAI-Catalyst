@@ -3,6 +3,8 @@ import json
 import os
 from datetime import datetime
 
+from ragaai_catalyst.tracers.utils.utils import is_azure_blob_url
+
 
 class UploadTraces:
     def __init__(self, 
@@ -111,7 +113,7 @@ class UploadTraces:
                 "Content-Type": "application/json",
             }
 
-        if "blob.core.windows.net" in presignedUrl:  # Azure
+        if is_azure_blob_url(presignedUrl):  # Azure
             headers["x-ms-blob-type"] = "BlockBlob"
         # print(f"Uploading traces...")
         with open(filename) as f:

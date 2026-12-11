@@ -6,6 +6,7 @@ import logging
 from tqdm import tqdm
 import requests
 from ...ragaai_catalyst import RagaAICatalyst
+from ..utils.utils import is_azure_blob_url
 import shutil
 
 logger = logging.getLogger(__name__)
@@ -309,7 +310,7 @@ class RagaExporter:
                 "Content-Type": "application/json",
             }
 
-            if "blob.core.windows.net" in url:  # Azure
+            if is_azure_blob_url(url):  # Azure
                 headers["x-ms-blob-type"] = "BlockBlob"
             print(f"Uploading traces...")
             logger.debug(f"Uploading file:{file_path} with url {url}")

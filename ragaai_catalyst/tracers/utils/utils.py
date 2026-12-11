@@ -1,6 +1,7 @@
 import hashlib
 import json
 import unicodedata
+from urllib.parse import urlparse
 
 
 def normalize_string(input_str):
@@ -60,3 +61,16 @@ def get_unique_key(input_data):
     unique_key = hash_object.hexdigest()
 
     return unique_key
+
+
+def is_azure_blob_url(url: str) -> bool:
+    """Return True if *url* points to an Azure Blob Storage host."""
+    if not isinstance(url, str):
+        return False
+    hostname = urlparse(url).hostname
+    if not hostname:
+        return False
+    hostname = hostname.lower()
+    return hostname == "blob.core.windows.net" or hostname.endswith(
+        ".blob.core.windows.net"
+    )
