@@ -36,18 +36,18 @@ class PromptManager:
             response.raise_for_status()
             # logger.debug("Projects list retrieved successfully")
 
-            project_list = [
-                project["name"] for project in response.json()["data"]["content"]
-            ]
-            self.project_id = [
-            project["id"] for project in response.json()["data"]["content"] if project["name"]==project_name
-            ][0]
+            projects = response.json()["data"]["content"]
+            project_ids = {}
+            for project in projects:
+                project_ids.setdefault(project["name"], project["id"])
 
         except (KeyError, json.JSONDecodeError) as e:
             raise ValueError(f"Error parsing project list: {str(e)}")
 
-        if self.project_name not in project_list:
+        if self.project_name not in project_ids:
             raise ValueError("Project not found. Please enter a valid project name")
+
+        self.project_id = project_ids[self.project_name]
 
 
         self.headers = {
